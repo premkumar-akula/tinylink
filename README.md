@@ -10,7 +10,7 @@ A simple URL shortener service built with Node.js, Express, and PostgreSQL.
 - Responsive design
 
 ## Live Demo
-**URL:** https://your-app-name.onrender.com
+**URL:** https://tinylink-9wjx.onrender.com/
 
 ## API Endpoints
 - `POST /api/links` - Create short link
