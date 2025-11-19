@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Stats - TinyLink</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="stats-header">
+            <a href="/" class="back-link">
+                ← Back to Dashboard
+            </a>
+            <h1>📊 Link Statistics</h1>
+        </header>
+        
+        <div id="statsContent">
+            <div id="loading" class="loading-center">Loading statistics...</div>
+            <div id="error" class="hidden message error text-center"></div>
+            <div id="stats" class="hidden">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadStats() {
+            const path = window.location.pathname;
+            const code = path.split('/').pop();
+            
+            try {
+                const response = await fetch(`/api/links/${code}`);
+                if (!response.ok) throw new Error('Link not found');
+                
+                const data = await response.json();
+                
+                document.getElementById('stats').innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card text-center">
+                            <h3>Short Code</h3>
+                            <p>${data.short_code}</p>
+                        </div>
+                        <div class="stat-card text-center">
+                            <h3>Total Clicks</h3>
+                            <p>${data.click_count}</p>
+                        </div>
+                        <div class="stat-card text-center">
+                            <h3>Last Clicked</h3>
+                            <p>${data.last_clicked ? new Date(data.last_clicked).toLocaleString() : 'Never'}</p>
+                        </div>
+                        <div class="stat-card text-center">
+                            <h3>Created</h3>
+                            <p>${new Date(data.created_at).toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="url-card text-center">
+                        <h3>Original URL</h3>
+                        <p><a href="${data.original_url}" target="_blank">${data.original_url}</a></p>
+                    </div>
+                    <div class="short-url-card text-center">
+                        <h3>Short URL</h3>
+                        <p><a href="/${data.short_code}" target="_blank">${window.location.origin}/${data.short_code}</a></p>
+                    </div>
+                `;
+                
+                document.getElementById('stats').classList.remove('hidden');
+                document.getElementById('loading').classList.add('hidden');
+            } catch (error) {
+                document.getElementById('error').textContent = error.message;
+                document.getElementById('error').classList.remove('hidden');
+                document.getElementById('loading').classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadStats);
+    </script>
+</body>
+</html>

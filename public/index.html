@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyLink - URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 TinyLink</h1>
+            <p>Shorten your URLs quickly and easily</p>
+        </header>
+
+        <!-- Add Link Form -->
+        <section class="form-section">
+            <form id="linkForm">
+                <div class="input-group">
+                    <input type="url" id="originalUrl" placeholder="Enter your long URL" required>
+                    <input type="text" id="customCode" placeholder="Custom code (optional)" pattern="[A-Za-z0-9]{1,10}">
+                    <button type="submit">Shorten URL</button>
+                </div>
+            </form>
+            <div id="formMessage"></div>
+        </section>
+
+        <!-- Links Table -->
+        <section class="links-section">
+            <h2>Your Links</h2>
+            <div id="loadingMessage">Loading...</div>
+            <div id="emptyMessage" class="hidden">No links yet. Create your first short URL!</div>
+            <div id="errorMessage" class="hidden"></div>
+            <!-- Add this in the links-section -->
+            <div class="search-container" style="margin-bottom: 20px;">
+                <input type="text" id="searchInput" placeholder="Search by code or URL..." style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 6px; font-size: 16px;">
+            </div>
+            <table id="linksTable" class="hidden">
+                <thead>
+                    <tr>
+                        <th>Short Code</th>
+                        <th>Target URL</th>
+                        <th>Clicks</th>
+                        <th>Last Clicked</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="linksTableBody"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
